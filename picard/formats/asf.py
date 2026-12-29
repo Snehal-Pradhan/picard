@@ -329,6 +329,9 @@ class ASFFile(File):
     def _remove_deleted_tags(self, metadata, tags):
         """Remove the tags from the file that were deleted in the UI"""
         for tag in metadata.deleted_tags:
+            # Qualified lyrics share a single field with any surviving translations.
+            if tag.startswith('lyrics:') and any(key == 'lyrics' or key.startswith('lyrics:') for key in metadata):
+                continue
             # totaldiscs is stored together with discnumber and won't be written separately
             if tag == 'totaldiscs':
                 continue

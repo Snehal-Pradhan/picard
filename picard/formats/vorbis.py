@@ -412,6 +412,9 @@ class VCommentFile(File):
     def _remove_deleted_tags(self, metadata, tags, rating_user_email):
         """Remove the tags from the file that were deleted in the UI"""
         for tag in metadata.deleted_tags:
+            # Qualified lyrics share a single field with any surviving translations.
+            if tag.startswith('lyrics:') and any(key == 'lyrics' or key.startswith('lyrics:') for key in metadata):
+                continue
             real_name = self._get_tag_name(tag, rating_user_email)
             if tag in {'totaldiscs', 'totaltracks'} and tag in tags:
                 del tags[tag]

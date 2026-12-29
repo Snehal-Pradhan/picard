@@ -383,6 +383,9 @@ class MP4File(File):
     def _remove_deleted_tags(self, metadata, tags):
         """Remove the tags from the file that were deleted in the UI"""
         for tag in metadata.deleted_tags:
+            # Qualified lyrics share a single field with any surviving translations.
+            if tag.startswith('lyrics:') and any(key == 'lyrics' or key.startswith('lyrics:') for key in metadata):
+                continue
             real_name = self._get_tag_name(tag)
             if real_name and real_name in tags:
                 if tag not in {'totaltracks', 'totaldiscs'}:
